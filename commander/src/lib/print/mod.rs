@@ -5,7 +5,7 @@
 //! - Copyright: &copy; 2022-2026 [`CroftSoft Inc`]
 //! - Author: [`David Wallace Croft`]
 //! - Created: 2022-04-29
-//! - Updated: 2026-04-17
+//! - Updated: 2026-11-29
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
@@ -69,9 +69,9 @@ pub fn format_error_options(error_options: &Vec<ParseOutput>) -> String {
   let mut error_options_string: String = String::new();
 
   for error_option in error_options {
-    let error_option_string: String = format_error_option(error_option);
+    let error_option_message: String = format_error_option(error_option);
 
-    error_options_string.push_str(&error_option_string);
+    error_options_string.push_str(&error_option_message);
   }
 
   error_options_string
@@ -111,9 +111,9 @@ pub fn format_unknown_options(unknown_options: &Vec<ParseOutput>) -> String {
   let mut unknown_options_string: String = String::new();
 
   for unknown_option in unknown_options {
-    let unknown_option_string: String = format_unknown_option(unknown_option);
+    let unknown_option_message: String = format_unknown_option(unknown_option);
 
-    unknown_options_string.push_str(&unknown_option_string);
+    unknown_options_string.push_str(&unknown_option_message);
   }
 
   unknown_options_string

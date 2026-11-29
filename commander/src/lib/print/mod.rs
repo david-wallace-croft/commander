@@ -39,13 +39,17 @@ pub fn format_error_option(error_option: &ParseOutput) -> String {
   let parse_found: &ParseFound = &error_option.found;
 
   match parse_found {
+    #[expect(clippy::uninlined_format_args)]
     ParseFound::Long {
       arg_index,
       name_long,
-    } => format!(
-      "{} for option at argument index {}: \"{}\"",
-      error_message, arg_index, name_long,
-    ),
+    } => {
+      format!(
+        "{} for option at argument index {}: \"{}\"",
+        error_message, arg_index, name_long,
+      )
+    },
+    #[expect(clippy::uninlined_format_args)]
     ParseFound::Short {
       arg_index,
       char_index,
@@ -87,6 +91,7 @@ pub fn format_unknown_option(unknown_option: &ParseOutput) -> String {
     } => {
       format!("Unknown option at argument index {arg_index}: \"{name_long}\"")
     },
+    #[expect(clippy::uninlined_format_args)]
     ParseFound::Short {
       arg_index,
       char_index,

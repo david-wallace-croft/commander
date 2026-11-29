@@ -17,4 +17,3 @@ missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 pedantic = { level = "deny", priority = -1 }
 similar_names = "allow"
-uninlined_format_args = "allow"

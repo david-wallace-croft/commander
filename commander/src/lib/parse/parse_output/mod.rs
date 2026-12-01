@@ -5,7 +5,7 @@
 //! - Copyright: &copy; 2024-2026 [`CroftSoft Inc`]
 //! - Author: [`David Wallace Croft`]
 //! - Created: 2024-05-27
-//! - Updated: 2026-11-26
+//! - Updated: 2026-11-30
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
@@ -41,6 +41,9 @@ impl ParseOutput {
   /// - Returns true if the option value is None
   /// - Returns false if the option value is 0, f, false, n, no, or off
   /// - Returns true if the option value is 1, on, t, true, y, or yes
+  ///
+  /// # Errors
+  ///
   /// - Returns an `InvalidValue` error if the option value is anything else
   //----------------------------------------------------------------------------
   pub fn to_bool_result(&self) -> Result<bool, ParseError> {

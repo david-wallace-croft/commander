@@ -43,7 +43,7 @@ pub fn ask(
 
     print!("{prompt} [{default}]: ");
 
-    stdout().flush().unwrap();
+    let _flush_result: Result<(), Error> = stdout().flush();
 
     let mut buffer: String = String::new();
 

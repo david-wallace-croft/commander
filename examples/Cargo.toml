@@ -31,5 +31,4 @@ path = "src/lib/mod.rs"
 unused_dependencies = "allow"
 
 [lints.clippy]
-missing_panics_doc = "allow"
 pedantic = { level = "deny", priority = -1 }

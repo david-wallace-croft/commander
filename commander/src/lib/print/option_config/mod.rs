@@ -5,7 +5,7 @@
 //! - Copyright: &copy; 2024-2026 [`CroftSoft Inc`]
 //! - Author: [`David Wallace Croft`]
 //! - Created: 2024-06-05
-//! - Updated: 2026-11-26
+//! - Updated: 2026-12-02
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
@@ -30,6 +30,10 @@ pub struct OptionConfig<'a> {
 impl<'a> OptionConfig<'a> {
   //------------------------------------------------------------------------------
   /// String prefix for a command-line option shown for -\-help
+  ///
+  /// # Panics
+  ///
+  /// Panics if both `name_short` and `name_long` are None.
   //------------------------------------------------------------------------------
   #[must_use]
   pub fn make_print_option_prefix(&self) -> String {
@@ -41,10 +45,10 @@ impl<'a> OptionConfig<'a> {
 
     let name_long: Option<&str> = parse_option_config.name.get_name_long();
 
-    if name_short.is_some() {
+    if let Some(name_short_char) = name_short {
       prefix.push_str("  -");
 
-      prefix.push(name_short.unwrap());
+      prefix.push(*name_short_char);
 
       if let Some(name_long) = name_long {
         prefix.push_str(", --");

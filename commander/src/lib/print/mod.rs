@@ -5,7 +5,7 @@
 //! - Copyright: &copy; 2022-2026 [`CroftSoft Inc`]
 //! - Author: [`David Wallace Croft`]
 //! - Created: 2022-04-29
-//! - Updated: 2026-11-29
+//! - Updated: 2026-12-02
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
@@ -24,6 +24,10 @@ mod test;
 
 //------------------------------------------------------------------------------
 /// Makes a message about an error option.
+///
+/// # Panics
+///
+/// Panics if `error_option.error` is None
 //------------------------------------------------------------------------------
 #[must_use]
 pub fn format_error_option(error_option: &ParseOutput) -> String {

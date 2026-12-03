@@ -5,7 +5,7 @@
 //! - Copyright: &copy; 2024-2026 [`CroftSoft Inc`]
 //! - Author: [`David Wallace Croft`]
 //! - Created: 2024-05-27
-//! - Updated: 2026-11-30
+//! - Updated: 2026-12-02
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
@@ -51,11 +51,13 @@ impl ParseOutput {
       return Err(error);
     }
 
-    if self.value.is_none() {
-      return Ok(true);
-    }
+    let value_ref_option: Option<&String> = self.value.as_ref();
 
-    let lowercase_value: String = self.value.as_ref().unwrap().to_lowercase();
+    let Some(value_ref) = value_ref_option else {
+      return Ok(true);
+    };
+
+    let lowercase_value: String = value_ref.to_lowercase();
 
     match lowercase_value.as_str() {
       "0" | "f" | "false" | "n" | "no" | "off" => Ok(false),

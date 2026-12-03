@@ -13,5 +13,4 @@ name = "commander"
 path = "src/lib/mod.rs"
 
 [lints.clippy]
-missing_panics_doc = "allow"
 pedantic = { level = "deny", priority = -1 }

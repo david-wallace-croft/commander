@@ -5,24 +5,36 @@
 //! - Author: [`David Wallace Croft`]
 //! - Copyright: &copy; 2024-2026 [`CroftSoft Inc`]
 //! - Created: 2024-04-06
-//! - Updated: 2026-04-19
+//! - Updated: 2026-12-03
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
 //==============================================================================
 
-use ::std::process::Command;
-
 use ::assert_cmd::assert::Assert;
-use ::assert_cmd::cargo::CargoError;
 use ::assert_cmd::prelude::*;
 use ::predicates::prelude::*;
+use ::std::env::{self, consts};
+use ::std::path::PathBuf;
+use ::std::process::Command;
 
 fn make_command() -> Command {
-  let result: Result<Command, CargoError> =
-    Command::cargo_bin("examples/example_commander");
+  let executable: String =
+    format!("examples/example-commander{}", consts::EXE_SUFFIX);
 
-  result.expect("Binary not found")
+  let mut dir: PathBuf = env::current_exe().expect("current_exe");
+
+  dir.pop();
+
+  loop {
+    let path: PathBuf = dir.join(&executable);
+
+    if path.is_file() {
+      return Command::new(path);
+    }
+
+    assert!(dir.pop(), "Binary not found");
+  }
 }
 
 #[test]

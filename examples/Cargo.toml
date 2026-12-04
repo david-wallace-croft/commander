@@ -13,8 +13,8 @@ clap = { version = "3", features = ["derive"] }
 croftsoft-commander = { path = "../commander" }
 
 [dev-dependencies]
-assert_cmd = "2.0.15"
-predicates = "3.1.2"
+assert_cmd = "^2.2.2"
+predicates = "^3.1.4"
 
 [[example]]
 name = "example-clap"

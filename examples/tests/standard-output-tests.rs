@@ -54,7 +54,7 @@ fn test_output_args_help() {
   make_command().args(["--help"]).assert().success().stdout(
     r#"
 CroftSoft Commander Example
-Copyright © 2022-2024 CroftSoft Inc
+Copyright © 2022-2026 CroftSoft Inc
 David Wallace Croft <david@CroftSoft.com>
 Command-line arguments parser example
 

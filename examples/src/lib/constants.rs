@@ -2,10 +2,10 @@
 //! CroftSoft Commander library usage example constants
 //!
 //! # Metadata
-//! - Copyright: &copy; 2022-2024 [`CroftSoft Inc`]
+//! - Copyright: &copy; 2022-2026 [`CroftSoft Inc`]
 //! - Author: [`David Wallace Croft`]
 //! - Created: 2022-01-15
-//! - Updated: 2024-07-13
+//! - Updated: 2026-12-04
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
@@ -20,7 +20,7 @@ use commander::print::option_config::OptionConfig;
 
 pub const APP_INFO_ABOUT: &str = "Command-line arguments parser example";
 pub const APP_INFO_CONTACT: &str = "David Wallace Croft <david@CroftSoft.com>";
-pub const APP_INFO_COPYRIGHT: &str = "Copyright © 2022-2024 CroftSoft Inc";
+pub const APP_INFO_COPYRIGHT: &str = "Copyright © 2022-2026 CroftSoft Inc";
 pub const APP_INFO_NAME: &str = "CroftSoft Commander Example";
 
 pub const ARG_HELP_HELP: &str = "Show command-line options";

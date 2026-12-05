@@ -5,7 +5,7 @@
 //! - Author: [`David Wallace Croft`]
 //! - Copyright: &copy; 2024-2026 [`CroftSoft Inc`]
 //! - Created: 2024-04-06
-//! - Updated: 2026-12-03
+//! - Updated: 2026-12-04
 //!
 //! [`CroftSoft Inc`]: https://www.croftsoft.com/
 //! [`David Wallace Croft`]: https://www.croftsoft.com/people/david/
